@@ -24,25 +24,32 @@ export function AddTaskForm({ onAdd }: Props) {
   }
 
   return (
-    <form onSubmit={submit}>
-      <label>
-        TASK <input value={title} onChange={(e) => setTitle(e.target.value)} />
-      </label>
-      <fieldset>
-        <legend>DUE</legend>
+    <form className="add-form" onSubmit={submit}>
+      <div className="add-form__row">
+        <input
+          className="pda-input"
+          aria-label="TASK"
+          placeholder="TASK"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <button type="submit" className="pda-btn">
+          ADD
+        </button>
+      </div>
+      <div className="segmented" role="group" aria-label="DUE">
         {PRESETS.map((p) => (
-          <label key={p.label}>
-            <input
-              type="radio"
-              name="due"
-              checked={dueInMs === p.ms}
-              onChange={() => setDueInMs(p.ms)}
-            />
+          <button
+            key={p.label}
+            type="button"
+            className="segmented__btn"
+            aria-pressed={dueInMs === p.ms}
+            onClick={() => setDueInMs(p.ms)}
+          >
             {p.label}
-          </label>
+          </button>
         ))}
-      </fieldset>
-      <button type="submit">ADD</button>
+      </div>
     </form>
   )
 }

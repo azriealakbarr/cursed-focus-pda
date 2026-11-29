@@ -1,6 +1,6 @@
 import type { Task } from '../core/types.ts'
-import { Ghost } from './Ghost.tsx'
 import { dueLabel } from './format.ts'
+import { TaskIcon } from './TaskIcon.tsx'
 
 interface Props {
   tasks: Task[]
@@ -10,24 +10,27 @@ interface Props {
 }
 
 export function TaskList({ tasks, effectiveNow, selectedId, onSelect }: Props) {
-  if (tasks.length === 0) return <p>NO TASKS</p>
+  if (tasks.length === 0) return <p className="task-empty">NO TASKS</p>
   return (
-    <ul>
+    <ul className="task-list">
       {tasks.map((t) => {
         const done = t.status === 'EXORCISED'
+        const selected = selectedId === t.id
         return (
           <li key={t.id}>
-            <label>
-              <input
-                type="radio"
-                name="selected-task"
-                disabled={done}
-                checked={selectedId === t.id}
-                onChange={() => onSelect(t.id)}
-              />{' '}
-              {done ? '[x]' : '[ ]'} {t.title} {done ? 'EXORCISED' : dueLabel(t.dueAt, effectiveNow)}
-              {t.status === 'GHOST' ? <> <Ghost /> (GHOST)</> : ''}
-            </label>
+            <button
+              type="button"
+              className="task-row"
+              disabled={done}
+              aria-pressed={selected}
+              onClick={() => onSelect(t.id)}
+            >
+              <TaskIcon status={t.status} />
+              <span className="task-row__text">
+                {t.title} {done ? 'EXORCISED' : dueLabel(t.dueAt, effectiveNow)}
+                {t.status === 'GHOST' ? ' (GHOST)' : ''}
+              </span>
+            </button>
           </li>
         )
       })}
