@@ -38,6 +38,7 @@ function App() {
             <TimerDisplay remainingMs={getRemainingMs(state, now)} />
             <StartExorcismButton
               disabled={sessionActive || selectedId === null}
+              needsSelection={!sessionActive && selectedId === null}
               onClick={() => {
                 if (selectedId !== null) dispatch({ type: 'START_EXORCISM', taskId: selectedId })
               }}

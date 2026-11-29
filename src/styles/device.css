@@ -186,6 +186,19 @@ body {
   border-color: transparent;
 }
 
+.screen .task-row[aria-pressed='true']::after {
+  content: '';
+  flex: none;
+  width: calc(var(--px) * 2);
+  height: 1em;
+  margin-left: auto;
+  background: var(--lcd-bg);
+}
+
+.task-row__text {
+  min-width: 0;
+}
+
 .task-icon {
   flex: none;
   width: 16px;
@@ -221,7 +234,8 @@ body {
 }
 
 .screen .pda-input::placeholder {
-  color: var(--lcd-dim);
+  color: var(--lcd-ink);
+  opacity: 0.75;
 }
 
 .screen .pda-input:focus {
@@ -261,8 +275,7 @@ body {
 .screen .segmented__btn[aria-pressed='true'] {
   color: var(--lcd-ink);
   background: var(--lcd-dim);
-  transform: translateY(var(--px));
-  box-shadow: 0 0 0 var(--case-edge);
+  box-shadow: inset 0 var(--px) 0 var(--lcd-shade);
 }
 
 /* ---- Scanlines ---- */
@@ -366,7 +379,7 @@ input:focus-visible {
 @media (min-width: 769px) {
   .app {
     position: relative;
-    justify-content: center;
+    justify-content: flex-start;
     min-height: 100vh;
   }
 
@@ -376,4 +389,9 @@ input:focus-visible {
     left: calc(50% + 190px + var(--px) * 6);
     width: 240px;
   }
+}
+
+.screen .start-btn:disabled {
+  color: var(--lcd-ink);
+  border-style: dashed;
 }
