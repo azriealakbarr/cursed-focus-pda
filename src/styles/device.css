@@ -25,7 +25,7 @@ body {
 /* ---- Device shell ---- */
 .device {
   width: 100%;
-  max-width: 360px;
+  max-width: 380px;
   padding: calc(var(--px) * 5) calc(var(--px) * 4) calc(var(--px) * 4);
   background: var(--case-body);
   border: calc(var(--px) * 2) solid var(--case-edge);
@@ -47,7 +47,7 @@ body {
 /* ---- LCD screen ---- */
 .screen {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 4.4;
   overflow: hidden;
   background: var(--lcd-bg);
   color: var(--lcd-ink);
@@ -63,8 +63,8 @@ body {
   flex-direction: column;
   gap: calc(var(--px) * 2);
   height: 100%;
-  padding: calc(var(--px) * 2);
-  overflow-y: auto;
+  padding: calc(var(--px) * 3) calc(var(--px) * 3) calc(var(--px) * 2);
+  overflow: hidden;
 }
 
 .screen h1,
@@ -112,6 +112,7 @@ body {
 }
 
 .screen button {
+  flex-shrink: 0;
   font: inherit;
   text-transform: uppercase;
   color: var(--lcd-ink);
@@ -136,6 +137,132 @@ body {
 .timer {
   font-size: 28px;
   text-align: center;
+}
+
+/* ---- Task list (only scrolling region) ---- */
+.screen .task-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lcd-ink) var(--lcd-shade);
+}
+
+.task-list::-webkit-scrollbar {
+  width: calc(var(--px) * 2);
+}
+
+.task-list::-webkit-scrollbar-track {
+  background: var(--lcd-shade);
+}
+
+.task-list::-webkit-scrollbar-thumb {
+  background: var(--lcd-ink);
+  border-radius: 0;
+}
+
+.task-empty {
+  flex: 1 1 0;
+}
+
+.screen .task-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 2);
+  width: 100%;
+  padding: calc(var(--px) / 2) var(--px);
+  text-align: left;
+  text-transform: none;
+  border: 0;
+  border-left: calc(var(--px) / 2) solid transparent;
+}
+
+.screen .task-row[aria-pressed='true'] {
+  color: var(--lcd-bg);
+  background: var(--lcd-ink);
+}
+
+.screen .task-row:disabled {
+  border-color: transparent;
+}
+
+.task-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+/* ---- Add form ---- */
+.add-form {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--px);
+}
+
+.add-form__row {
+  display: flex;
+  gap: var(--px);
+}
+
+.screen .pda-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--px);
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  color: var(--lcd-ink);
+  caret-color: var(--lcd-ink);
+  caret-shape: block;
+  background: var(--lcd-bg);
+  border: 2px solid var(--lcd-ink);
+  border-radius: 0;
+}
+
+.screen .pda-input::placeholder {
+  color: var(--lcd-dim);
+}
+
+.screen .pda-input:focus {
+  outline: none;
+  background: var(--lcd-shade);
+}
+
+.screen .pda-btn,
+.screen .segmented__btn {
+  color: var(--lcd-bg);
+  background: var(--btn-face);
+  border: calc(var(--px) / 2) solid var(--case-edge);
+  box-shadow: 0 var(--px) 0 var(--case-edge);
+  margin-bottom: var(--px);
+}
+
+.screen .pda-btn:active,
+.screen .segmented__btn:active {
+  transform: translateY(var(--px));
+  box-shadow: 0 0 0 var(--case-edge);
+}
+
+.segmented {
+  display: flex;
+}
+
+.screen .segmented__btn {
+  flex: 1;
+  padding: 0 var(--px);
+  border-radius: 0;
+}
+
+.screen .segmented__btn + .segmented__btn {
+  margin-left: calc(var(--px) / -2);
+}
+
+.screen .segmented__btn[aria-pressed='true'] {
+  color: var(--lcd-ink);
+  background: var(--lcd-dim);
+  transform: translateY(var(--px));
+  box-shadow: 0 0 0 var(--case-edge);
 }
 
 /* ---- Scanlines ---- */
@@ -200,7 +327,7 @@ input:focus-visible {
 /* ---- Demo panel (outside the device) ---- */
 .demo {
   width: 100%;
-  max-width: 360px;
+  max-width: 380px;
   padding: calc(var(--px) * 3);
   color: var(--lcd-bg);
   border: 2px dashed var(--lcd-dim);
@@ -233,4 +360,20 @@ input:focus-visible {
 .demo span {
   flex-basis: 100%;
   color: var(--lcd-dim);
+}
+
+/* ---- Desktop: device centred, demo panel beside it ---- */
+@media (min-width: 769px) {
+  .app {
+    position: relative;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .demo {
+    position: absolute;
+    top: calc(var(--px) * 4);
+    left: calc(50% + 190px + var(--px) * 6);
+    width: 240px;
+  }
 }
