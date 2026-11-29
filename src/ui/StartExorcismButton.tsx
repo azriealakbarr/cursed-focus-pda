@@ -1,3 +1,5 @@
+import { CursedText } from './CursedText.tsx'
+
 interface Props {
   disabled: boolean
   needsSelection?: boolean
@@ -7,7 +9,7 @@ interface Props {
 export function StartExorcismButton({ disabled, needsSelection, onClick }: Props) {
   return (
     <button type="button" className="start-btn" disabled={disabled} onClick={onClick}>
-      {needsSelection ? 'SELECT A TASK' : 'START EXORCISM'}
+      <CursedText text={needsSelection ? 'SELECT A TASK' : 'START EXORCISM'} />
     </button>
   )
 }
