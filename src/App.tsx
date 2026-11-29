@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { getEffectiveNow, getGhostCount, getHauntTier, getRemainingMs } from './core/selectors.ts'
 import { newTaskId } from './effects/ids.ts'
 import { useGame } from './effects/useGame.ts'
+import { useSound } from './effects/useSound.ts'
 import { AddTaskForm } from './ui/AddTaskForm.tsx'
 import { DemoPanel } from './ui/DemoPanel.tsx'
 import { GhostCount } from './ui/GhostCount.tsx'
@@ -12,6 +13,7 @@ import { TimerDisplay } from './ui/TimerDisplay.tsx'
 
 function App() {
   const { state, now, dispatch } = useGame()
+  useSound(state)
   const [pickedId, setPickedId] = useState<string | null>(null)
 
   const effectiveNow = getEffectiveNow(state, now)
