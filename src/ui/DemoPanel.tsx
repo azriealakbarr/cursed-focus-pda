@@ -7,7 +7,7 @@ interface Props {
 
 export function DemoPanel({ sessionActive, dispatch }: Props) {
   return (
-    <section aria-labelledby="demo-mode-label">
+    <section className="demo" aria-labelledby="demo-mode-label">
       <h2 id="demo-mode-label">DEMO MODE</h2>
       <button type="button" onClick={() => dispatch({ type: 'FAST_FORWARD' })}>
         Fast-Forward +24h

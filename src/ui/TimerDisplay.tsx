@@ -5,5 +5,5 @@ interface Props {
 }
 
 export function TimerDisplay({ remainingMs }: Props) {
-  return <div aria-label="timer">{remainingMs === null ? '--:--' : formatTimer(remainingMs)}</div>
+  return <div className="timer" aria-label="timer">{remainingMs === null ? '--:--' : formatTimer(remainingMs)}</div>
 }

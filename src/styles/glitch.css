@@ -1,0 +1,151 @@
+/*
+ * Haunt tiers, driven by [data-haunt-tier] on .app.
+ * --glitch-intensity: 0, 0.3, 0.6, 1.
+ * No animation flashes faster than 3 times per second.
+ */
+.app[data-haunt-tier='0'] { --glitch-intensity: 0; }
+.app[data-haunt-tier='1'] { --glitch-intensity: 0.3; }
+.app[data-haunt-tier='2'] { --glitch-intensity: 0.6; }
+.app[data-haunt-tier='3'] { --glitch-intensity: 1; }
+
+/* ---- Ghost layer ---- */
+.screen__ghosts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--lcd-ink);
+  display: none;
+  container-type: inline-size;
+}
+
+.ghost {
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(var(--px) * 8);
+  height: calc(var(--px) * 8);
+  shape-rendering: crispEdges;
+}
+
+.ghost--drifter {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  opacity: 0.25;
+  display: none;
+}
+
+.ghost--swarm {
+  position: absolute;
+  opacity: 0.35;
+  display: none;
+}
+
+.ghost--swarm:nth-child(2) { top: 4%;  left: 8%; }
+.ghost--swarm:nth-child(3) { top: 6%;  left: 60%; }
+.ghost--swarm:nth-child(4) { top: 24%; left: 34%; }
+.ghost--swarm:nth-child(5) { top: 30%; left: 80%; }
+.ghost--swarm:nth-child(6) { top: 46%; left: 6%; }
+.ghost--swarm:nth-child(7) { top: 52%; left: 56%; }
+.ghost--swarm:nth-child(8) { top: 68%; left: 22%; }
+.ghost--swarm:nth-child(9) { top: 72%; left: 76%; }
+.ghost--swarm:nth-child(10) { top: 88%; left: 44%; }
+
+/* Tier 1: one faint ghost drifts across, text jitters 1px */
+.app[data-haunt-tier='1'] .screen__ghosts,
+.app[data-haunt-tier='2'] .screen__ghosts,
+.app[data-haunt-tier='3'] .screen__ghosts {
+  display: block;
+}
+
+.app[data-haunt-tier='1'] .ghost--drifter,
+.app[data-haunt-tier='2'] .ghost--drifter {
+  display: block;
+  animation: ghost-drift 14s linear infinite;
+}
+
+.app[data-haunt-tier='1'] .screen__content {
+  animation: jitter 3s steps(1) infinite;
+}
+
+/* Tier 2: flicker + row tearing on one line */
+.app[data-haunt-tier='2'] .screen__flicker {
+  animation: flicker 5s steps(1) infinite;
+}
+
+.app[data-haunt-tier='2'] .screen__content > :nth-child(3) {
+  animation: tear 4s steps(1) infinite;
+}
+
+/* Tier 3: ghost swarm, shaking text, stronger scanlines (see device.css) */
+.app[data-haunt-tier='3'] .ghost--swarm {
+  display: block;
+}
+
+.app[data-haunt-tier='3'] .screen__content {
+  animation: shake 0.5s steps(1) infinite;
+}
+
+.screen__flicker {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--lcd-ink);
+  mix-blend-mode: difference;
+}
+
+@keyframes ghost-drift {
+  from { transform: translateX(-10%); }
+  to   { transform: translateX(calc(100cqw + 10%)); }
+}
+
+@keyframes jitter {
+  0%, 100% { transform: translateX(0); }
+  92%      { transform: translateX(1px); }
+  96%      { transform: translateX(-1px); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0; }
+  90%      { opacity: 0.5; }
+  93%      { opacity: 0; }
+}
+
+@keyframes tear {
+  0%, 100% { transform: translateX(0); }
+  85%      { transform: translateX(calc(var(--px) * 2)); }
+  90%      { transform: translateX(calc(var(--px) * -1)); }
+  95%      { transform: translateX(0); }
+}
+
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(1px, -1px); }
+  50%  { transform: translate(-1px, 1px); }
+  75%  { transform: translate(1px, 1px); }
+}
+
+/* ---- Reduced motion: no movement or flicker, keep static cues ---- */
+@media (prefers-reduced-motion: reduce) {
+  .app .screen__content,
+  .app .screen__content > *,
+  .app .screen__flicker,
+  .app .ghost--drifter {
+    animation: none !important;
+  }
+
+  .app[data-haunt-tier='1'] .ghost--drifter,
+  .app[data-haunt-tier='2'] .ghost--drifter {
+    left: 70%;
+  }
+
+  /* Tier 2 static cue: inverted band across the screen */
+  .app[data-haunt-tier='2'] .screen__flicker {
+    opacity: 0.15;
+    inset: 40% 0 50% 0;
+  }
+
+  .app[data-haunt-tier='1'] .screen { box-shadow: inset 0 0 0 var(--px) var(--lcd-shade), inset 0 0 0 calc(var(--px) * 1.5) var(--lcd-dim); }
+}

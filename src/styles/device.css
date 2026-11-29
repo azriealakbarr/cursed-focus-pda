@@ -1,0 +1,236 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--case-edge);
+  color: var(--lcd-bg);
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--px) * 6);
+  padding: calc(var(--px) * 4) calc(var(--px) * 2);
+}
+
+/* ---- Device shell ---- */
+.device {
+  width: 100%;
+  max-width: 360px;
+  padding: calc(var(--px) * 5) calc(var(--px) * 4) calc(var(--px) * 4);
+  background: var(--case-body);
+  border: calc(var(--px) * 2) solid var(--case-edge);
+  border-radius: calc(var(--px) * 7);
+  box-shadow:
+    inset 0 calc(var(--px) / 2) 0 var(--btn-face),
+    0 calc(var(--px) * 2) 0 var(--case-edge);
+}
+
+.device__brand {
+  margin: 0 0 calc(var(--px) * 2);
+  color: var(--lcd-shade);
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+/* ---- LCD screen ---- */
+.screen {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--lcd-bg);
+  color: var(--lcd-ink);
+  border: calc(var(--px) * 2) solid var(--case-edge);
+  border-radius: calc(var(--px) * 2);
+  box-shadow: inset 0 0 0 var(--px) var(--lcd-shade);
+}
+
+.screen__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 2);
+  height: 100%;
+  padding: calc(var(--px) * 2);
+  overflow-y: auto;
+}
+
+.screen h1,
+.screen h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.screen ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screen p {
+  margin: 0;
+}
+
+.screen li {
+  padding: calc(var(--px) / 2) 0;
+  border-bottom: 1px dotted var(--lcd-dim);
+}
+
+.screen fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.screen legend {
+  padding: 0;
+  color: var(--lcd-dim);
+}
+
+.screen input[type='text'],
+.screen input:not([type]) {
+  width: 100%;
+  font: inherit;
+  color: var(--lcd-ink);
+  background: var(--lcd-bg);
+  border: 2px solid var(--lcd-ink);
+  border-radius: 0;
+}
+
+.screen button {
+  font: inherit;
+  text-transform: uppercase;
+  color: var(--lcd-ink);
+  background: var(--lcd-bg);
+  border: 2px solid var(--lcd-ink);
+  border-radius: 0;
+  padding: var(--px) calc(var(--px) * 2);
+  cursor: pointer;
+}
+
+.screen button:disabled {
+  color: var(--lcd-dim);
+  border-color: var(--lcd-dim);
+  cursor: not-allowed;
+}
+
+[role='status'],
+.screen .status-msg {
+  text-transform: uppercase;
+}
+
+.timer {
+  font-size: 28px;
+  text-align: center;
+}
+
+/* ---- Scanlines ---- */
+.screen__scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    var(--lcd-shade) 2px,
+    var(--lcd-shade) 3px
+  );
+  opacity: calc(0.18 + var(--glitch-intensity) * 0.3);
+}
+
+/* ---- Hardware buttons ---- */
+.device__buttons {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--px) * 3);
+  margin-top: calc(var(--px) * 4);
+}
+
+.hw-button {
+  width: calc(var(--px) * 12);
+  height: calc(var(--px) * 7);
+  padding: 0;
+  background: var(--btn-face);
+  border: calc(var(--px) / 2) solid var(--case-edge);
+  border-radius: calc(var(--px) * 4);
+  box-shadow: 0 var(--px) 0 var(--case-edge);
+  cursor: pointer;
+}
+
+.hw-button:active,
+.hw-button[aria-pressed='true'] {
+  transform: translateY(var(--px));
+  box-shadow: 0 0 0 var(--case-edge);
+}
+
+.hw-button--round {
+  width: calc(var(--px) * 9);
+  height: calc(var(--px) * 9);
+  border-radius: 50%;
+}
+
+/* ---- Focus rings ---- */
+button:focus-visible,
+input:focus-visible {
+  outline: calc(var(--px) * 0.75) solid var(--lcd-ink);
+  outline-offset: calc(var(--px) / 2);
+}
+
+.hw-button:focus-visible,
+.demo button:focus-visible {
+  outline-color: var(--lcd-bg);
+}
+
+/* ---- Demo panel (outside the device) ---- */
+.demo {
+  width: 100%;
+  max-width: 360px;
+  padding: calc(var(--px) * 3);
+  color: var(--lcd-bg);
+  border: 2px dashed var(--lcd-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--px) * 2);
+}
+
+.demo h2 {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+.demo button {
+  font: inherit;
+  color: var(--lcd-bg);
+  background: var(--btn-face);
+  border: 2px solid var(--case-edge);
+  padding: var(--px) calc(var(--px) * 3);
+  cursor: pointer;
+}
+
+.demo button:disabled {
+  color: var(--lcd-dim);
+  cursor: not-allowed;
+}
+
+.demo span {
+  flex-basis: 100%;
+  color: var(--lcd-dim);
+}
