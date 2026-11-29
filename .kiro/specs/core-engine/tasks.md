@@ -1,0 +1,24 @@
+# Tasks: Core Engine
+
+- [x] 1. Types (`src/core/types.ts`)
+  - [x] 1.1 Define `TaskStatus`, `Task`, `Session`, `AppState`, `GameEvent` and constants (R1)
+  - [x] 1.2 Add `types.test.ts` with typed fixtures and exhaustive event-type check (R1, R9.1)
+- [x] 2. Initial state (`src/core/initial.ts`)
+  - [x] 2.1 Implement `createInitialState(now)` with the three seed tasks (R2)
+  - [x] 2.2 Add `initial.test.ts`: offsets, statuses, defaults, no `Date.now()` use (R2, R9.1)
+- [x] 3. Reducer (`src/core/reducer.ts`)
+  - [x] 3.1 Implement `normalize` and the `reduce` wrapper (start and end normalization) (R4)
+  - [x] 3.2 Implement `ADD_TASK`, `FAST_FORWARD`, `TICK`, `RESET` (R2.4, R3, R5.4)
+  - [x] 3.3 Implement `START_EXORCISM`, `TAB_BLUR`, `TAB_FOCUS` (R5, R6.2 to R6.4)
+  - [x] 3.4 Implement `COMPLETE_EXORCISM`, `DEMO_INSTANT_EXORCISM` and haunt clamping (R6)
+  - [x] 3.5 Add `reducer.test.ts` for every event, invalid payloads, no-ops, normalization, immutability (R4, R8, R9.1)
+- [x] 4. Selectors (`src/core/selectors.ts`)
+  - [x] 4.1 Implement `getEffectiveNow`, `getRemainingMs`, `getGhostCount`, `getHauntTier` (R3, R7)
+  - [x] 4.2 Add `selectors.test.ts` with boundary cases (R7, R9.1)
+- [x] 5. Property-based tests (`src/core/invariants.test.ts`)
+  - [x] 5.1 Event arbitraries (valid and malformed) and sequences of 10 to 50 events with advancing `now` (R9.2)
+  - [x] 5.2 Check invariants 1 to 9 from tech.md (R9.2)
+- [x] 6. CI
+  - [x] 6.1 Remove `--passWithNoTests` from `.github/workflows/ci.yml` once test files exist (R9.3)
+- [x] 7. Verification
+  - [x] 7.1 Run `npx vitest run`, `npm run lint` and `npx tsc -b`; report results in the PR
