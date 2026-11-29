@@ -3,6 +3,7 @@ import { getEffectiveNow, getGhostCount, getHauntTier, getRemainingMs } from './
 import { newTaskId } from './effects/ids.ts'
 import { useGame } from './effects/useGame.ts'
 import { AddTaskForm } from './ui/AddTaskForm.tsx'
+import { DemoPanel } from './ui/DemoPanel.tsx'
 import { GhostCount } from './ui/GhostCount.tsx'
 import { StartExorcismButton } from './ui/StartExorcismButton.tsx'
 import { StatusBar } from './ui/StatusBar.tsx'
@@ -19,33 +20,36 @@ function App() {
   const sessionActive = state.session !== null
 
   return (
-    <div data-haunt-tier={getHauntTier(state)}>
-      <h1>CURSED FOCUS PDA</h1>
-      <GhostCount count={getGhostCount(state)} />
-      <StatusBar
-        hauntLevel={state.hauntLevel}
-        hauntTier={getHauntTier(state)}
-        streak={state.streak}
-      />
-      <TimerDisplay remainingMs={getRemainingMs(state, now)} />
-      <StartExorcismButton
-        disabled={sessionActive || selectedId === null}
-        onClick={() => {
-          if (selectedId !== null) dispatch({ type: 'START_EXORCISM', taskId: selectedId })
-        }}
-      />
-      <TaskList
-        tasks={state.tasks}
-        effectiveNow={effectiveNow}
-        selectedId={selectedId}
-        onSelect={setPickedId}
-      />
-      <AddTaskForm
-        onAdd={(title, dueInMs) =>
-          dispatch({ type: 'ADD_TASK', id: newTaskId(), title, dueInMs })
-        }
-      />
-    </div>
+    <>
+      <div data-haunt-tier={getHauntTier(state)}>
+        <h1>CURSED FOCUS PDA</h1>
+        <GhostCount count={getGhostCount(state)} />
+        <StatusBar
+          hauntLevel={state.hauntLevel}
+          hauntTier={getHauntTier(state)}
+          streak={state.streak}
+        />
+        <TimerDisplay remainingMs={getRemainingMs(state, now)} />
+        <StartExorcismButton
+          disabled={sessionActive || selectedId === null}
+          onClick={() => {
+            if (selectedId !== null) dispatch({ type: 'START_EXORCISM', taskId: selectedId })
+          }}
+        />
+        <TaskList
+          tasks={state.tasks}
+          effectiveNow={effectiveNow}
+          selectedId={selectedId}
+          onSelect={setPickedId}
+        />
+        <AddTaskForm
+          onAdd={(title, dueInMs) =>
+            dispatch({ type: 'ADD_TASK', id: newTaskId(), title, dueInMs })
+          }
+        />
+      </div>
+      <DemoPanel sessionActive={sessionActive} dispatch={dispatch} />
+    </>
   )
 }
 
