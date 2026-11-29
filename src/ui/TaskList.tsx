@@ -1,4 +1,5 @@
 import type { Task } from '../core/types.ts'
+import { Ghost } from './Ghost.tsx'
 import { dueLabel } from './format.ts'
 
 interface Props {
@@ -25,7 +26,7 @@ export function TaskList({ tasks, effectiveNow, selectedId, onSelect }: Props) {
                 onChange={() => onSelect(t.id)}
               />{' '}
               {done ? '[x]' : '[ ]'} {t.title} {done ? 'EXORCISED' : dueLabel(t.dueAt, effectiveNow)}
-              {t.status === 'GHOST' ? ' (GHOST)' : ''}
+              {t.status === 'GHOST' ? <> <Ghost /> (GHOST)</> : ''}
             </label>
           </li>
         )

@@ -1,0 +1,12 @@
+:root {
+  --lcd-bg: #b7c28f;
+  --lcd-ink: #1d2616;
+  --lcd-dim: #6f7d52;
+  --lcd-shade: #8f9c6b;
+  --case-body: #2e2e36;
+  --case-edge: #1a1a20;
+  --btn-face: #4a4a55;
+  --font-pixel: 'VT323', monospace;
+  --px: 4px;
+  --glitch-intensity: 0;
+}
