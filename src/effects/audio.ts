@@ -1,4 +1,4 @@
-export type BeepKind = 'press' | 'complete' | 'ghost'
+export type BeepKind = 'press' | 'complete' | 'ghost' | 'boot'
 
 interface Note {
   freq: number
@@ -13,6 +13,10 @@ const NOTES: Record<BeepKind, Note[]> = {
     { freq: 523, start: 0, dur: 0.1, type: 'square' },
     { freq: 659, start: 0.1, dur: 0.1, type: 'square' },
     { freq: 784, start: 0.2, dur: 0.2, type: 'square' },
+  ],
+  boot: [
+    { freq: 440, start: 0, dur: 0.08, type: 'square' },
+    { freq: 660, start: 0.1, dur: 0.12, type: 'square' },
   ],
   ghost: [
     { freq: 330, start: 0, dur: 0.15, type: 'triangle' },

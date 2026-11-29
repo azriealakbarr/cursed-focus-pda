@@ -1,0 +1,176 @@
+/*
+ * Presentation layer: boot screen, ghost quips, exorcism payoff, tier-3 edge ghosts.
+ * Flashing budget: the payoff inversion is a single ~1s pulse; nothing here repeats.
+ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Boot ---- */
+.boot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--px) * 2);
+  padding: calc(var(--px) * 4);
+  color: var(--lcd-ink);
+  background: var(--lcd-bg);
+}
+
+.boot p {
+  margin: 0;
+}
+
+.boot__bar {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border: 2px solid var(--lcd-ink);
+}
+
+.boot__cell {
+  height: calc(var(--px) * 3);
+}
+
+.boot__cell--on {
+  background: var(--lcd-ink);
+}
+
+.boot__hint {
+  color: var(--lcd-dim);
+  font-size: 16px;
+}
+
+/* ---- Ghost quips ---- */
+.screen .task-row {
+  align-items: flex-start;
+}
+
+.task-row .task-icon {
+  margin-top: 2px;
+}
+
+.task-row__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.task-row__quip {
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* ---- Exorcism payoff ---- */
+.payoff {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--px) * 2);
+  pointer-events: none;
+}
+
+.payoff__ghost {
+  width: calc(var(--px) * 24);
+  height: calc(var(--px) * 24);
+  color: var(--lcd-ink);
+}
+
+.payoff__pixel {
+  animation: payoff-pixel 0.4s steps(1, end) forwards;
+}
+
+.payoff__msg {
+  padding: 0 calc(var(--px) * 2);
+  color: var(--lcd-bg);
+  background: var(--lcd-ink);
+}
+
+.payoff__msg:empty {
+  display: none;
+}
+
+.screen__invert {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--lcd-ink);
+  mix-blend-mode: difference;
+}
+
+.screen__invert--on {
+  animation: invert-once 1s ease-in-out 1 forwards;
+}
+
+@keyframes payoff-pixel {
+  to { opacity: 0; }
+}
+
+@keyframes invert-once {
+  0%   { opacity: 0; }
+  30%  { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+/* ---- Tier 3 edge ghosts (static, behind text) ---- */
+.screen__edges {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  pointer-events: none;
+  color: var(--lcd-ink);
+}
+
+.ghost--edge {
+  position: absolute;
+  opacity: 0.2;
+}
+
+.ghost--edge:nth-child(1)  { top: -6px;  left: 6%; }
+.ghost--edge:nth-child(2)  { top: -6px;  left: 46%; }
+.ghost--edge:nth-child(3)  { top: -6px;  right: 8%; }
+.ghost--edge:nth-child(4)  { top: 22%;   left: -8px; }
+.ghost--edge:nth-child(5)  { top: 46%;   left: -8px; }
+.ghost--edge:nth-child(6)  { top: 70%;   left: -8px; }
+.ghost--edge:nth-child(7)  { top: 18%;   right: -8px; }
+.ghost--edge:nth-child(8)  { top: 42%;   right: -8px; }
+.ghost--edge:nth-child(9)  { top: 66%;   right: -8px; }
+.ghost--edge:nth-child(10) { bottom: -6px; left: 12%; }
+.ghost--edge:nth-child(11) { bottom: -6px; left: 50%; }
+.ghost--edge:nth-child(12) { bottom: -6px; right: 14%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .app[data-haunt-tier='3'] .screen__edges {
+    display: block;
+  }
+}
+
+/* ---- Reduced motion: static message only, no dissolve or inversion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .payoff__ghost,
+  .screen__edges,
+  .screen__invert {
+    display: none !important;
+  }
+}

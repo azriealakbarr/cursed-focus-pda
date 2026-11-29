@@ -1,4 +1,5 @@
 import type { Task } from '../core/types.ts'
+import { ghostLine } from './ghostLines.ts'
 import { dueLabel } from './format.ts'
 import { TaskIcon } from './TaskIcon.tsx'
 
@@ -27,8 +28,13 @@ export function TaskList({ tasks, effectiveNow, selectedId, onSelect }: Props) {
             >
               <TaskIcon status={t.status} />
               <span className="task-row__text">
-                {t.title} {done ? 'EXORCISED' : dueLabel(t.dueAt, effectiveNow)}
-                {t.status === 'GHOST' ? ' (GHOST)' : ''}
+                <span className="task-row__title">
+                  {t.title} {done ? 'EXORCISED' : dueLabel(t.dueAt, effectiveNow)}
+                  {t.status === 'GHOST' ? ' (GHOST)' : ''}
+                </span>
+                {t.status === 'GHOST' && (
+                  <span className="task-row__quip">{ghostLine(t.id)}</span>
+                )}
               </span>
             </button>
           </li>

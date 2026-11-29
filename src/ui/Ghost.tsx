@@ -1,26 +1,4 @@
-// 16x16 pixel grid. '#' = ink, '.' = empty.
-const GRID = [
-  '................',
-  '................',
-  '.....######.....',
-  '...##########...',
-  '..############..',
-  '..############..',
-  '.##############.',
-  '.###..####..###.',
-  '.###..####..###.',
-  '.##############.',
-  '.##############.',
-  '.##############.',
-  '.##############.',
-  '.###.######.###.',
-  '..#...####...#..',
-  '................',
-]
-
-const PIXELS = GRID.flatMap((row, y) =>
-  [...row].flatMap((c, x) => (c === '#' ? [{ x, y }] : [])),
-)
+import { GHOST_PIXELS } from './ghostPixels.ts'
 
 interface Props {
   className?: string
@@ -35,7 +13,7 @@ export function Ghost({ className }: Props) {
       focusable="false"
       fill="currentColor"
     >
-      {PIXELS.map(({ x, y }) => (
+      {GHOST_PIXELS.map(({ x, y }) => (
         <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />
       ))}
     </svg>
