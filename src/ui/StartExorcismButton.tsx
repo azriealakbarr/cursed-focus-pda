@@ -1,12 +1,13 @@
 interface Props {
   disabled: boolean
+  needsSelection?: boolean
   onClick: () => void
 }
 
-export function StartExorcismButton({ disabled, onClick }: Props) {
+export function StartExorcismButton({ disabled, needsSelection, onClick }: Props) {
   return (
-    <button type="button" disabled={disabled} onClick={onClick}>
-      START EXORCISM
+    <button type="button" className="start-btn" disabled={disabled} onClick={onClick}>
+      {needsSelection ? 'SELECT A TASK' : 'START EXORCISM'}
     </button>
   )
 }
